@@ -250,7 +250,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: 'Product Owner and UX Design Lead',
     tags: ['Design System', 'Rebranding', 'Project Management'],
     heroImage: '../assets/images/work/case-study-huk/huk-docs-central.png',
-    heroImageAlt: '',
+    heroImageAlt: 'The Hartford HUK design system documentation homepage',
     sections: [
       {
         type: 'rich-text',
