@@ -6,7 +6,10 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "seo:generate": "node scripts/seo/generate-seo-files.mjs",
+    "seo:check": "node scripts/seo/generate-seo-files.mjs --check",
+    "check": "npm run seo:generate && npm run build"
   },
   "prettier": {
     "printWidth": 100,

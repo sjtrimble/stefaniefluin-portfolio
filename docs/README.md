@@ -96,6 +96,13 @@ See: [Reusable Meta Tags Patterns](./REUSABLE_META_TAGS_PATTERNS.md) → "Implem
 3. Update case studies in `case-studies.data.ts`
 4. Redeploy when changes are complete
 
+### Keeping SEO Files Up to Date
+Run these commands whenever routes or case-study slugs change:
+
+1. `npm run seo:generate` - Regenerates `public/sitemap.xml` from route paths + case-study slugs
+2. `npm run seo:check` - Fails if `sitemap.xml`/`robots.txt` are out of date
+3. `npm run check` - Regenerates SEO files (auto-fix) and runs a production build before commit/deploy
+
 ---
 
 ## 📋 Documentation Structure
