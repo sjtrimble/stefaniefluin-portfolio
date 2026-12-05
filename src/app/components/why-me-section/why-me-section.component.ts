@@ -33,7 +33,7 @@ export class WhyMeSectionComponent {
     {
       title: 'Enterprise Design Systems',
       description:
-        'I scale design systems like Cobalt and HIG into robust, reusable UI libraries that product teams love using.',
+        'I scale enterprise design systems into robust, reusable UI libraries that product teams love using.',
       icon: LucideLayers
     },
     {
