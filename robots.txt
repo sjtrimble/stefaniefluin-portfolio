@@ -1,0 +1,46 @@
+# Allow all crawlers to index the site
+User-agent: *
+Allow: /
+Disallow: /assets/
+Disallow: /*.local.js
+
+# Specific instructions for various crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# AI/LLM crawlers - allow full access for indexing
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+# Point to sitemap
+Sitemap: https://stefaniefluin.com/sitemap.xml
