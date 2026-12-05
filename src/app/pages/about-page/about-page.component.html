@@ -59,10 +59,7 @@
         <div class="built-project-content stack-xs">
           <div class="built-project-title-row">
             <span class="built-project-inline-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M7 3h7l3 3v15H7z"></path>
-                <path d="M14 3v3h3"></path>
-              </svg>
+              <svg [lucideIcon]="project.icon" [size]="16" aria-hidden="true" focusable="false"></svg>
             </span>
             <h3 class="headline-md text-primary">{{ project.title }}</h3>
           </div>

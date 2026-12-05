@@ -1,15 +1,24 @@
 import { Component } from '@angular/core';
+import {
+  LucideDynamicIcon,
+  LucidePlayingCardsFan,
+  LucideTvMinimalPlay,
+  LucideHeartHandshake,
+  type LucideIcon
+} from '@lucide/angular';
 
 interface ProjectCard {
   title: string;
   description: string;
   tags: string[];
   link: string;
+  icon: LucideIcon;
 }
 
 @Component({
   selector: 'app-about-page',
   standalone: true,
+  imports: [LucideDynamicIcon],
   templateUrl: './about-page.component.html'
 })
 export class AboutPageComponent {
@@ -20,19 +29,22 @@ export class AboutPageComponent {
       title: 'Chirp Vault',
       description: 'Hockey trading card collection app.',
       tags: ['Angular', 'SCSS'],
-      link: 'https://chirp-vault.com/'
+      link: 'https://chirp-vault.com/',
+      icon: LucidePlayingCardsFan
     },
     {
       title: 'NG Conf Documentary',
       description: 'A community documentary about the largest Angular conference.',
       tags: ['Videography', 'Angular'],
-      link: 'https://www.youtube.com/watch?v=RB4GQqU_54c'
+      link: 'https://www.youtube.com/watch?v=RB4GQqU_54c',
+      icon: LucideTvMinimalPlay
     },
     {
       title: 'Friends of Figma Twin Cities',
       description: 'I helped co-found and now lead a local Figma community group in the Twin Cities.',
       tags: ['Community', 'Figma'],
-      link: 'https://friends.figma.com/twin-cities/'
+      link: 'https://friends.figma.com/twin-cities/',
+      icon: LucideHeartHandshake
     },
   ];
 
