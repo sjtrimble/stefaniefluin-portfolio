@@ -55,27 +55,35 @@
 
   <div class="d-grid gap-md built-projects-grid">
     @for (project of builtProjects; track project.title) {
-      <article class="card card-hover built-project-card stack-sm">
-        <div class="built-project-content stack-xs">
-          <div class="built-project-title-row">
-            <span class="built-project-inline-icon" aria-hidden="true">
-              <svg [lucideIcon]="project.icon" [size]="16" aria-hidden="true" focusable="false"></svg>
-            </span>
-            <h3 class="headline-md text-primary">{{ project.title }}</h3>
+      <a
+        class="built-project-card-link"
+        [href]="project.link"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="'Visit: ' + project.title"
+      >
+        <article class="card card-hover built-project-card stack-sm">
+          <div class="built-project-content stack-xs">
+            <div class="built-project-title-row">
+              <span class="built-project-inline-icon" aria-hidden="true">
+                <svg [lucideIcon]="project.icon" [size]="16" aria-hidden="true" focusable="false"></svg>
+              </span>
+              <h3 class="headline-md text-primary">{{ project.title }}</h3>
+            </div>
+            <p class="body-md text-muted">{{ project.description }}</p>
+            
+            <div class="built-project-tags">
+              @for (tag of project.tags; track tag) {
+                <span class="chip label-sm">{{ tag }}</span>
+              }
+            </div>
           </div>
-          <p class="body-md text-muted">{{ project.description }}</p>
-          
-          <div class="built-project-tags">
-            @for (tag of project.tags; track tag) {
-              <span class="chip label-sm">{{ tag }}</span>
-            }
-          </div>
-        </div>
 
-        <a class="btn btn-ghost label-sm self-start built-project-link" [href]="project.link" target="_blank">
-          Visit site <span aria-hidden="true">&rarr;</span>
-        </a>
-      </article>
+          <span class="btn btn-ghost label-sm self-start built-project-link">
+            Visit site <span aria-hidden="true">&rarr;</span>
+          </span>
+        </article>
+      </a>
     }
   </div>
 </section>

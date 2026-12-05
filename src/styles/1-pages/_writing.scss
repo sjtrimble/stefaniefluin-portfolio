@@ -3,6 +3,13 @@
         padding-bottom: 2rem;
     }
     
+    .writing-card-link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        height: 100%;
+    }
+    
     .writing-card__media {
         display: block;
         overflow: hidden;

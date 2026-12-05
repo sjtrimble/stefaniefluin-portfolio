@@ -1,21 +1,29 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideMenu } from '@lucide/angular';
+import { LucideExternalLink, LucideMenu } from '@lucide/angular';
+
+type NavLink = {
+  label: string;
+  route?: string;
+  href?: string;
+  external?: boolean;
+};
 
 @Component({
   selector: 'app-top-navbar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, LucideMenu],
+  imports: [RouterLink, RouterLinkActive, LucideMenu, LucideExternalLink],
   templateUrl: './top-navbar.component.html'
 })
 export class TopNavbarComponent {
   private readonly router = inject(Router);
   protected menuOpen = false;
 
-  protected readonly navLinks = [
+  protected readonly navLinks: NavLink[] = [
     { route: '/work', label: 'Work' },
     { route: '/writing', label: 'Writing' },
-    { route: '/about', label: 'About' }
+    { route: '/about', label: 'About' },
+    { href: '/stefanie-fluin-resume.pdf', label: 'Resume', external: true }
   ];
 
   protected toggleMenu(): void {
