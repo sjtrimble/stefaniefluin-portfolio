@@ -11,6 +11,22 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var route = params.get('__route');
+
+      if (!route) {
+        return;
+      }
+
+      params.delete('__route');
+      var cleanedSearch = params.toString();
+      var targetUrl = route + (cleanedSearch ? (route.indexOf('?') === -1 ? '?' : '&') + cleanedSearch : '');
+
+      window.history.replaceState(null, '', targetUrl);
+    })();
+  </script>
   <script src="route-passwords.local.js"></script>
   <script async data-uid="cb1e424f0e" src="https://exceptional-designer-7323.ck.page/cb1e424f0e/index.js"></script>
 </head>
