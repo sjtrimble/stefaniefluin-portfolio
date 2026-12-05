@@ -13,7 +13,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ['UX Design', 'Onboarding'],
     heroImage:
       '../assets/images/work/surepayroll-onboarding.png',
-    heroImageAlt: 'Design system migration project visual',
+    heroImageAlt: 'SurePayroll onboarding experience dashboard',
     sections: [
       {
         type: 'rich-text',
