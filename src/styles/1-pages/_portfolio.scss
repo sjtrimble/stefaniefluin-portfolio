@@ -8,6 +8,19 @@
   z-index: 20;
   background: color-mix(in srgb, var(--surface) 86%, transparent);
   backdrop-filter: blur(8px);
+  opacity: 1;
+  transition: opacity var(--motion-base) var(--motion-standard-ease),
+    background-color var(--motion-base) var(--motion-standard-ease);
+}
+
+.top-navbar.top-navbar-scrolled {
+  opacity: 0.68;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+
+  &:hover,
+  &:focus-within {
+    opacity: 1;
+  }
 }
 
 .top-navbar .nav-link {

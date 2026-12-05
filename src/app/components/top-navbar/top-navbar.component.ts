@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { LucideExternalLink, LucideMenu } from '@lucide/angular';
 
@@ -18,6 +18,7 @@ type NavLink = {
 export class TopNavbarComponent {
   private readonly router = inject(Router);
   protected menuOpen = false;
+  protected hasScrolled = false;
 
   protected readonly navLinks: NavLink[] = [
     { route: '/work', label: 'Work' },
@@ -38,5 +39,12 @@ export class TopNavbarComponent {
     const currentUrl = this.router.url;
 
     return currentUrl === '/work' || currentUrl.startsWith('/work/');
+  }
+
+  @HostListener('window:scroll')
+  @HostListener('document:scroll')
+  protected onScroll(): void {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    this.hasScrolled = scrollTop > 24;
   }
 }
