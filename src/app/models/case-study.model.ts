@@ -15,6 +15,7 @@ export interface CaseStudy {
   heroImage: string;
   heroImageAlt: string;
   sections: CaseStudySection[];
+  passwordProtect?: boolean;
 }
 
 export interface CaseStudyRichTextSection {

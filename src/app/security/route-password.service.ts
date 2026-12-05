@@ -4,7 +4,8 @@ const STORAGE_KEY = 'portfolio-route-unlocks';
 
 // Client-side route passwords are only a soft gate. For strong protection, gate routes at hosting/edge.
 const DEFAULT_ROUTE_PASSWORDS: Record<string, string> = {
-  caseStudies: 'change-this-password'
+  caseStudies: 'change-this-password',
+  cobalt: 'change-this-password'
 };
 
 declare global {

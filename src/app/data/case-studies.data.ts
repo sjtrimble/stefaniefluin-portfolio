@@ -1,5 +1,9 @@
 import { CaseStudy } from '../models/case-study.model';
 
+// To password protect a case study, add passwordProtect flag:
+// { slug: 'surepayroll', passwordProtect: true, ... }
+// Without passwordProtect, the case study is public.
+
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'surepayroll',
@@ -220,6 +224,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'cobalt',
+    passwordProtect: true,
     featured: true,
     title: 'Solventum Cobalt Product Design System - Coming Soon',
     summary: 'Rebranding the official Solventum product design system from the ground up.',

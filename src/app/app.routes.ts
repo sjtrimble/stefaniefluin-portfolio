@@ -6,7 +6,7 @@ import { PageWorkComponent } from './pages/page-work/page-work.component';
 import { CaseStudyPageComponent } from './pages/case-study-page/case-study-page.component';
 import { UnlockPageComponent } from './pages/unlock-page/unlock-page.component';
 import { NewsletterPageComponent } from './pages/newsletter-page/newsletter-page.component';
-import { withPasswordProtection } from './security/with-password-protection';
+import { passwordRouteGuard } from './security/password-route.guard';
 
 export const routes: Routes = [
 	{
@@ -73,15 +73,16 @@ export const routes: Routes = [
 			type: 'website'
 		}
 	},
-	withPasswordProtection({
+	{
 		path: 'work/:slug',
 		component: CaseStudyPageComponent,
+		canActivate: [passwordRouteGuard],
 		data: {
 			title: 'Case Study | Stefanie Fluin',
 			description: 'Explore a detailed case study from Stefanie Fluin\'s portfolio.',
 			url: 'https://stefaniefluin.com/work'
 		}
-	}, 'caseStudies'),
+	},
 	{
 		path: 'unlock',
 		component: UnlockPageComponent
