@@ -83,12 +83,19 @@
   margin-inline: auto;
 }
 
-.hero-kicker {
-  width: fit-content;
-  background: var(--surface-container);
-  color: var(--on-surface-variant);
-  border-radius: var(--radius-default);
-  padding: 8px 12px;
+.hero-kickers {
+  display: flex;
+  gap: var(--space-xs) var(--space-sm);
+  flex-wrap: wrap;
+
+  .hero-kicker {
+    width: fit-content;
+    text-wrap: nowrap;
+    background: var(--surface-container);
+    color: var(--on-surface-variant);
+    border-radius: var(--radius-default);
+    padding: 8px 12px;
+  }
 }
 
 .hero-title {
