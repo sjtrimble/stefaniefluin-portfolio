@@ -1,5 +1,11 @@
-# Portfolio
+# Stefanie Fluin Portfolio
 
-Visit my portfolio at www.stefaniefluin.com.
+Welcome to the Stefanie Fluin portfolio website repository! 🎨
 
-I am a remote UX/UI Designer and Engineer based out of Minnesota - available for remote or local Twin Cities projects.
+**Visit the site:** [stefaniefluin.com](https://www.stefaniefluin.com)
+
+I am a remote UX/UI Designer and Engineer based in Minnesota—available for remote or local Twin Cities projects.
+
+Built with Angular + TypeScript.
+Technical documentation: [docs/README.md](./docs/README.md)
+AI crawl files: [public/robots.txt](./public/robots.txt) and [public/sitemap.xml](./public/sitemap.xml)

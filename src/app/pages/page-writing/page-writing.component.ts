@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { MetaTagsService } from '../../shared/meta-tags.service';
+import { inject } from '@angular/core';
 
 type WritingArticle = {
   title: string;
