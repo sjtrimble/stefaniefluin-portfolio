@@ -1,9 +1,9 @@
 <section id="about" class="container-page section-lg grid-12 about-section">
-  <div class="col-5">
+  <div class="col-4">
     <img
       class="about-photo card"
-      src="/assets/images/stefanie-headshot.jpeg"
-      alt="Professional headshot"
+      src="/assets/images/stefanie-cropped.png"
+      alt="Stefanie up close"
     />
   </div>
   <div class="col-6 stack-sm">
@@ -42,6 +42,42 @@
             </figure>
           }
         </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="container-page section-lg about-built-by-me stack-md">
+  <header class="about-fun-header stack-xs">
+    <p class="chip label-sm">Designed and Built By Me</p>
+    <h2 class="headline-lg text-primary">Things I've Built</h2>
+  </header>
+
+  <div class="d-grid gap-md built-projects-grid">
+    @for (project of builtProjects; track project.title) {
+      <article class="card card-hover built-project-card stack-sm">
+        <div class="built-project-content stack-xs">
+          <div class="built-project-title-row">
+            <span class="built-project-inline-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 3h7l3 3v15H7z"></path>
+                <path d="M14 3v3h3"></path>
+              </svg>
+            </span>
+            <h3 class="headline-md text-primary">{{ project.title }}</h3>
+          </div>
+          <p class="body-md text-muted">{{ project.description }}</p>
+          
+          <div class="built-project-tags">
+            @for (tag of project.tags; track tag) {
+              <span class="chip label-sm">{{ tag }}</span>
+            }
+          </div>
+        </div>
+
+        <a class="btn btn-ghost label-sm self-start built-project-link" [href]="project.link" target="_blank">
+          Visit site <span aria-hidden="true">&rarr;</span>
+        </a>
       </article>
     }
   </div>

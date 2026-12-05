@@ -1,5 +1,12 @@
 import { Component } from '@angular/core';
 
+interface ProjectCard {
+  title: string;
+  description: string;
+  tags: string[];
+  link: string;
+}
+
 @Component({
   selector: 'app-about-page',
   standalone: true,
@@ -7,6 +14,27 @@ import { Component } from '@angular/core';
 })
 export class AboutPageComponent {
   protected readonly skills = ['Figma', 'Angular', 'VS Code', 'Github'];
+
+  protected readonly builtProjects: ProjectCard[] = [
+    {
+      title: 'Chirp Vault',
+      description: 'Hockey trading card collection app.',
+      tags: ['Angular', 'SCSS'],
+      link: 'https://chirp-vault.com/'
+    },
+    {
+      title: 'NG Conf Documentary',
+      description: 'A community documentary about the largest Angular conference.',
+      tags: ['Videography', 'Angular'],
+      link: 'https://www.youtube.com/watch?v=RB4GQqU_54c'
+    },
+    {
+      title: 'Friends of Figma Twin Cities',
+      description: 'I helped co-found and now lead a local Figma community group in the Twin Cities.',
+      tags: ['Community', 'Figma'],
+      link: 'https://friends.figma.com/twin-cities/'
+    },
+  ];
 
   protected readonly funItems = [
     {
@@ -52,6 +80,29 @@ export class AboutPageComponent {
           src: '/assets/images/costarica.jpg',
           alt: 'Portrait during a travel day in Costa Rica',
           caption: 'Costa Rica Tamarindo sunset'
+        }
+      ]
+    },
+    {
+      kicker: 'Random',
+      title: 'A Little Bit of Everything',
+      description:
+        'Variety is the spice of life, and I enjoy trying new things and exploring different interests.',
+      photos: [
+        {
+          src: '/assets/images/boardgames.jpg',
+          alt: 'Playing board games with friends',
+          caption: 'Always playing new board games with friends - MTG'
+        },
+        {
+          src: '/assets/images/myart.jpg',
+          alt: 'Watercolor blob painting',
+          caption: 'Playing with watercolor - inspired by another artist'
+        },
+        {
+          src: '/assets/images/cookingclub.JPG',
+          alt: 'Squash and shrimp dish',
+          caption: 'A dish from COVID digital cooking club'
         }
       ]
     }

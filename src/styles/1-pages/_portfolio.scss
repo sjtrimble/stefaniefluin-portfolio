@@ -81,6 +81,21 @@
   background: var(--surface-container);
   box-shadow: var(--ambient-shadow-sm);
   margin-inline: auto;
+  transition: filter 1.2s ease-in-out;
+
+  @media (hover: hover) {
+    &:hover {
+      filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @media (max-width: 768px) {
+    max-height: 50vh;
+  }
 }
 
 .hero-kickers {
@@ -211,7 +226,7 @@
 }
 
 .about-photo {
-  width: 100%;
+  width: 90%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   filter: grayscale(100%);
@@ -266,6 +281,76 @@
   margin-top: 6px;
   text-transform: none;
   letter-spacing: 0;
+}
+
+.built-projects-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.built-project-card {
+  background: var(--surface-container);
+  display: flex;
+  flex-direction: column;
+}
+
+.built-project-content {
+  flex: 1;
+  padding: clamp(20px, 2.6vw, 32px);
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    line-height: 1.5;
+  }
+}
+
+.built-project-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.built-project-inline-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--secondary) 24%, white);
+  background: color-mix(in srgb, var(--secondary-container) 55%, white);
+  color: var(--secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.built-project-card:nth-child(2) .built-project-inline-icon {
+  background: color-mix(in srgb, var(--secondary-fixed) 58%, white);
+  border-color: color-mix(in srgb, var(--secondary) 18%, white);
+}
+
+.built-project-card:nth-child(3) .built-project-inline-icon {
+  background: color-mix(in srgb, var(--secondary-fixed-dim) 58%, white);
+  border-color: color-mix(in srgb, var(--secondary) 14%, white);
+}
+
+.built-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+
+  .chip {
+    background: var(--surface-container-high);
+    border: 1px solid var(--outline-variant);
+  }
+}
+
+.built-project-link {
+  padding-inline: clamp(20px, 2.6vw, 32px);
+  padding-bottom: clamp(20px, 2.6vw, 32px);
 }
 
 .section-references {
@@ -529,6 +614,10 @@
     max-width: 28ch;
     margin-inline: auto;
   }
+
+  .built-projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -603,6 +692,10 @@
 
   .about-fun-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .built-projects-grid {
+    grid-template-columns: 1fr;
   }
 
   .references-card {
